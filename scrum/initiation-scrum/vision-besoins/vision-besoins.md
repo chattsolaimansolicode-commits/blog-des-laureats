@@ -1,97 +1,98 @@
-# Workshop Technical Sheet — Vision Produit & Besoins Utilisateurs
+ Workshop Technical Sheet — Product Vision & User Needs
 
-## Projet : Real Estate Portal
+## Projet
 
-Une plateforme web pour consulter et gérer des biens immobiliers.
+**Blog des Articles** — un site pour lire et publier des articles.
 
 ## 1. Concepts importants
 
-- **Vision Produit :** l'objectif du projet et le problème qu'il veut résoudre.
-- **Persona :** un exemple d'utilisateur avec ses besoins et ses objectifs.
-- **User Story :** une fonctionnalité écrite du point de vue de l'utilisateur.
+- **POV :** utilisateur + besoin + problème.
+- **Product Goal :** objectif principal du produit.
+- **Persona :** profil d'un utilisateur.
+- **User Story :** besoin d'un utilisateur.
+- **INVEST :** 6 critères pour une bonne User Story.
+- **Critères d'acceptation :** conditions pour vérifier une fonctionnalité.
+- **MVP :** première version simple et utile du produit.
 
-  Format : En tant que [utilisateur], je veux [action], afin de [bénéfice].
+## 2. POV — Point of View
 
-- **Critères d'acceptation :** les conditions pour vérifier si une fonctionnalité fonctionne.
-- **MVP :** la première version avec les fonctionnalités les plus importantes.
+En tant que lecteur, j'ai besoin de consulter des articles organisés par catégorie afin de trouver facilement des informations.
 
-## 2. Vision Produit
+## 3. Vision Produit — Product Goal
 
-Real Estate Portal est une plateforme web de gestion immobilière.
+Créer un blog qui permet aux lecteurs de consulter des articles et aux rédacteurs de publier et organiser leurs articles par catégorie.
 
-Elle permet de consulter les biens immobiliers et de gérer leurs informations.
+## 4. Personas
 
-L'objectif est de faciliter la recherche et la gestion des biens immobiliers.
+### Sara — Lectrice
 
-## 3. Personas
+- Elle lit des articles sur son téléphone.
+- Elle veut découvrir des informations.
+- Elle veut choisir une catégorie.
+- Elle a peu de temps.
 
-### Persona 1 — Client
+### Adam — Rédacteur
 
-- Il cherche un bien immobilier.
-- Il veut voir les informations du bien.
-- Il veut trouver un logement adapté à ses besoins.
+- Il veut partager ses idées.
+- Il veut ajouter des articles.
+- Il veut choisir une catégorie.
+- Il veut utiliser un formulaire simple.
 
-### Persona 2 — Agent immobilier
+## 5. User Stories et critères d'acceptation
 
-- Il travaille dans l'immobilier.
-- Il veut ajouter un nouveau bien.
-- Il veut gérer les informations des biens.
-- Il veut organiser les biens par type.
+### US1 — Consulter les articles
 
-## 4. User Stories et critères d'acceptation
+**En tant que lecteur, je veux consulter les articles, afin de lire des informations.**
 
-### US1 — Consulter les biens
+**Critères d'acceptation :**
 
-**En tant que client, je veux consulter les biens immobiliers, afin de trouver un logement.**
+- Les articles publiés s'affichent.
+- Chaque article affiche son titre et sa catégorie.
+- Si aucun article n'existe, un message s'affiche.
 
-Critères d'acceptation :
-- La liste des biens s'affiche.
-- Chaque bien affiche ses informations.
-- Un message s'affiche si aucun bien n'existe.
+### US2 — Ajouter un article
 
-### US2 — Ajouter un bien immobilier
+**En tant que rédacteur, je veux ajouter un article, afin de partager des informations.**
 
-**En tant qu'agent immobilier, je veux ajouter un bien, afin de le présenter aux clients.**
+**Critères d'acceptation :**
 
-Critères d'acceptation :
-- Le formulaire permet de saisir les informations du bien.
-- Les champs obligatoires doivent être remplis.
-- Si les informations sont correctes, le bien est enregistré.
+- Le titre et le contenu sont obligatoires.
+- Si un champ est vide, un message d'erreur s'affiche.
+- Si les informations sont correctes, l'article est enregistré.
+- L'article apparaît dans la liste.
 
-### US3 — Choisir un type de bien
+## 6. INVEST
 
-**En tant qu'agent immobilier, je veux choisir le type du bien, afin de mieux organiser les biens immobiliers.**
+- **I — Indépendante :** séparée des autres User Stories.
+- **N — Négociable :** peut être discutée.
+- **V — Valuable :** apporte une valeur.
+- **E — Estimable :** le travail peut être estimé.
+- **S — Small :** petite et simple.
+- **T — Testable :** peut être testée.
 
-Critères d'acceptation :
-- Les types de biens disponibles s'affichent.
-- L'agent peut choisir un type.
-- Le bien est enregistré avec le type choisi.
+## 7. MVP
 
-## 5. MVP
+### Fonctions importantes
 
-### Fonctionnalités essentielles
+- Consulter les articles.
+- Ajouter un article.
+- Choisir une catégorie.
+- Afficher les articles publiés.
 
-- Consulter les biens immobiliers.
-- Ajouter un bien immobilier.
-- Choisir un type de bien.
-- Enregistrer les informations des biens.
+### Fonctions futures
 
-### Fonctionnalités futures
-
+- Commentaires.
+- Likes.
 - Recherche avancée.
-- Favoris.
-- Messagerie entre clients et agents.
-- Réservation de visites.
+- Notifications.
+- Partage sur les réseaux sociaux.
 
-## 6. Validation
+## 8. Validation
 
 Le MVP est utile quand :
 
-- Le client peut consulter les biens.
-- L'agent peut ajouter un bien.
-- L'agent peut choisir un type de bien.
-- Les informations sont correctement enregistrées.
+- Le lecteur peut consulter les articles.
+- Le rédacteur peut ajouter un article.
+- Le rédacteur peut choisir une catégorie.
 
-Les critères d'acceptation permettent de vérifier que les fonctionnalités fonctionnent correctement.
-
-Les autres fonctionnalités pourront être ajoutées dans les versions futures.
+Les critères d'acceptation permettent de vérifier les fonctionnalités.

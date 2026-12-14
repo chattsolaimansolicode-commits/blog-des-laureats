@@ -25,13 +25,15 @@ size: 16:9
 
 1. Pourquoi définir les besoins ?
 2. Les concepts importants
-3. La Vision Produit
-4. Les Personas
-5. Les User Stories
-6. Les Critères d'acceptation
-7. Le MVP
-8. Les fonctions futures
-9. Résultat attendu
+3. Le Point de Vue (POV)
+4. La Vision Produit (Product Goal)
+5. Les Personas
+6. Les User Stories
+7. Les critères INVEST
+8. Les Critères d'acceptation
+9. Le MVP
+10. Les fonctions futures
+11. Résultat attendu
 
 ---
 
@@ -39,32 +41,57 @@ size: 16:9
 
 - Comprendre les utilisateurs.
 - Connaître leurs besoins.
+- Identifier les problèmes.
 - Choisir les fonctions importantes.
 - Créer un produit utile.
 
 ---
 
-## Les 5 concepts importants
+## Les concepts importants
 
-- **Vision Produit :** le but du projet.
+- **POV :** utilisateur + besoin + problème.
+- **Product Goal :** objectif du produit.
 - **Persona :** un exemple d'utilisateur.
-- **User Story :** ce que veut faire l'utilisateur.
+- **User Story :** besoin d'un utilisateur.
+- **INVEST :** 6 critères pour une bonne User Story.
 - **Critères d'acceptation :** vérifier si la fonction marche.
 - **MVP :** la première version du projet.
 
 ---
 
-## La Vision Produit
+## Le Point de Vue (POV)
+
+Le POV permet de comprendre :
+
+- L'utilisateur.
+- Son besoin.
+- Son problème.
+
+### Exemple — Real Estate Portal
+
+**Utilisateur :** Client.
+
+**Besoin :** Consulter les biens immobiliers.
+
+**Problème :** Difficulté à trouver les informations sur les biens immobiliers.
+
+**POV :**
+
+En tant que client, j'ai besoin de consulter les biens immobiliers pour trouver un logement adapté à mes besoins.
+
+---
+
+## La Vision Produit (Product Goal)
 
 ### Real Estate Portal
 
-Une plateforme web pour les biens immobiliers.
+Créer une plateforme web qui permet :
 
-- Consulter les biens.
-- Ajouter un nouveau bien.
-- Organiser les biens par type.
+- Aux clients de consulter les biens immobiliers.
+- Aux agents d'ajouter des biens.
+- D'organiser les biens par type.
 
-**Objectif :** faciliter la gestion des biens immobiliers.
+**Objectif :** faciliter la gestion et la consultation des biens immobiliers.
 
 ---
 
@@ -86,7 +113,7 @@ Une plateforme web pour les biens immobiliers.
 
 ## Les User Stories
 
-Une User Story décrit un besoin.
+Une User Story décrit un besoin d'un utilisateur.
 
 ### Format
 
@@ -98,7 +125,20 @@ Une User Story décrit un besoin.
 
 ### Exemple
 
-En tant que client, je veux consulter les biens, afin de trouver un logement.
+En tant que client, je veux consulter les biens immobiliers, afin de trouver un logement.
+
+---
+
+## Les critères INVEST
+
+Une bonne User Story respecte 6 critères :
+
+- **I — Indépendante :** séparée des autres User Stories.
+- **N — Négociable :** peut être discutée et modifiée.
+- **V — Valuable :** apporte une valeur à l'utilisateur.
+- **E — Estimable :** le travail peut être estimé.
+- **S — Small :** petite et simple à réaliser.
+- **T — Testable :** peut être vérifiée par des tests.
 
 ---
 
@@ -110,6 +150,7 @@ En tant que client, je veux consulter les biens immobiliers, afin de trouver un 
 
 - La liste des biens s'affiche.
 - Les informations de chaque bien sont visibles.
+- Si aucun bien n'existe, un message s'affiche.
 
 ---
 
@@ -121,7 +162,8 @@ En tant qu'agent, je veux ajouter un bien immobilier, afin de le présenter aux 
 
 - Le formulaire permet de saisir les informations.
 - Les champs obligatoires sont remplis.
-- Le bien est enregistré.
+- Un message s'affiche si un champ obligatoire est vide.
+- Le bien est enregistré si les informations sont correctes.
 
 ---
 
