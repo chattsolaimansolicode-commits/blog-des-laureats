@@ -1,90 +1,61 @@
 # Stack Technique & Outils — Blog des Lauréats
 
-**Projet :** Blog des Lauréats (plateforme Web et application mobile de consultation d'articles)  
-**Méthodologie :** Agile/Scrum et TDD (Test-Driven Development)
+**Projet :** Blog des Lauréats, plateforme Web et application Android de consultation d'articles.  
+**Méthodologie :** Agile/Scrum et TDD (Test-Driven Development).
 
-## 1. Exigences Techniques
+## 1. Exigences techniques
 
 Le projet doit répondre aux exigences suivantes :
 
-- Garantir un chargement rapide des listes d'articles et des profils de lauréats.
-- Assurer une séparation claire entre l'interface utilisateur, la logique métier et l'accès aux données.
-- Protéger l'application contre les injections SQL, les attaques XSS et CSRF.
-- Garantir une authentification sécurisée des auteurs et des administrateurs.
-- Proposer une interface responsive adaptée aux ordinateurs, tablettes et smartphones.
-- Limiter l'application Android native à la consultation et à la lecture des articles.
+- Charger rapidement les articles et les profils de lauréats.
+- Séparer clairement interface, logique métier et accès aux données.
+- Protéger contre les injections SQL, les attaques XSS et les requêtes CSRF.
+- Garantir une authentification sécurisée des auteurs et administrateurs.
+- Fournir une interface responsive sur ordinateur, tablette et smartphone.
+- Limiter l'application Android native à la consultation et à la lecture.
 
 ## 2. Backend
 
 ### Laravel
 
-Laravel, basé sur PHP, est retenu pour répondre aux besoins du projet grâce aux avantages suivants :
+Laravel en PHP est retenu pour son architecture MVC et sa séparation des responsabilités.
 
-- Son architecture MVC permet de séparer la présentation, la logique applicative et l'accès aux données.
-- Eloquent ORM simplifie la gestion des lauréats, des articles, des catégories et des utilisateurs.
-- Blade permet de créer des interfaces Web avec des composants et des layouts réutilisables.
-- Les Middleware permettent de centraliser la gestion des autorisations des administrateurs et des auteurs.
-- Les mécanismes intégrés de validation et de protection contre les CSRF, XSS et injections SQL contribuent à la sécurité de l'application.
-- Laravel peut être utilisé dans le cadre du développement Web et de la solution mobile NativePHP.
+- Eloquent ORM facilite la gestion des lauréats, articles, catégories et utilisateurs.
+- Blade propose des composants réutilisables pour les interfaces Web.
+- Les middleware centralisent les autorisations des auteurs et administrateurs.
+- La validation et les protections intégrées renforcent la sécurité.
+- Laravel peut être réutilisé dans la solution mobile NativePHP.
 
 ### MySQL
 
-MySQL est retenu pour la gestion des données structurées du projet grâce aux caractéristiques suivantes :
+MySQL assure la gestion des données structurées du projet.
 
-- Les clés étrangères garantissent l'intégrité des relations entre les utilisateurs, les articles, les catégories et les lauréats.
-- Les transactions ACID permettent de sécuriser les opérations de modification des données.
-- Son intégration avec Laravel et Eloquent ORM est mature et facile à mettre en place.
-- Il permet de travailler aussi bien dans un environnement de développement local sous Windows que dans un environnement de production.
+- Les clés étrangères préservent l'intégrité des relations.
+- Les transactions ACID sécurisent les modifications.
+- Son intégration avec Laravel et Eloquent est mature.
+- Il convient aux environnements Windows locaux et de production.
 
 ## 3. Frontend
 
-### Tailwind CSS
+- **Tailwind CSS** : interfaces rapides, cohérentes et responsive grâce aux utilitaires et breakpoints.
+- **Preline UI** : composants prêts à l'emploi intégrés avec Tailwind et Blade.
+- **Alpine.js** : gestion légère des menus, filtres, modales et notifications.
+- **Vite** : optimisation des ressources CSS et JavaScript en production.
 
-Tailwind CSS est retenu pour les raisons suivantes :
+## 4. Développement mobile
 
-- Il permet de développer rapidement une interface cohérente et responsive.
-- Ses classes utilitaires réduisent le besoin de créer des feuilles CSS personnalisées.
-- Ses breakpoints facilitent l'adaptation des interfaces aux ordinateurs, tablettes et smartphones.
-- Vite optimise les ressources CSS lors de la préparation du build de production.
+NativePHP est retenu pour Android afin de réutiliser Laravel et une partie du code existant.
 
-### Preline UI
-
-Preline UI est retenu pour les avantages suivants :
-
-- Il propose des composants prêts à l'emploi compatibles avec Tailwind CSS, tels que les cartes, menus, dialogues et formulaires.
-- Il accélère le développement des interfaces.
-- Il s'intègre à Tailwind CSS et aux vues Blade sans nécessiter l'adoption d'un framework frontend complexe.
-
-### Alpine.js
-
-Alpine.js est retenu pour gérer les interactions légères de l'application :
-
-- Il permet de gérer les menus, filtres, modales et notifications.
-- Il évite d'introduire un framework frontend complet pour les interactions nécessaires.
-- Il réduit la complexité du JavaScript.
-- Il s'intègre directement aux pages générées avec Blade.
-
-## 4. Développement Mobile
-
-### NativePHP
-
-NativePHP est retenu pour développer la version Android du projet, dont les fonctionnalités sont limitées à la consultation des articles :
-
-- Il permet de créer une application mobile native à partir de l'écosystème PHP et Laravel.
-- Il permet de réutiliser une partie importante du code et des composants existants de Laravel.
-- Il évite, dans le cadre de cette approche, de maintenir deux projets applicatifs entièrement distincts.
-- Il permet de concentrer le développement mobile sur les fonctionnalités de navigation et de lecture des articles.
+Cela simplifie le développement et la maintenance sans maintenir deux applications distinctes.
 
 | Critère | NativePHP | API + Flutter/React Native |
 |---|---|---|
-| Codebase | Réutilisation d'une grande partie du code existant | Deux environnements applicatifs distincts |
-| Développement | Approche simplifiée pour le périmètre du projet | Développement supplémentaire |
-| Maintenance | Centralisation d'une partie importante de la logique | Maintenance de deux applications |
-| Adéquation | Adapté à une application de consultation avec un périmètre limité | Approche plus complète, mais potentiellement plus complexe |
+| Codebase | Réutilisation importante | Environnements applicatifs séparés |
+| Développement | Approche simplifiée | Développement supplémentaire |
+| Maintenance | Logique centralisée | Deux applications à maintenir |
+| Adéquation | Adapté au périmètre limité | Approche plus complète, mais complexe |
 
-## 5. Qualité et Outils d'Assistance IA
-
-### Tests Automatisés
+## 5. Qualité et assistance IA
 
 Les tests automatisés sont retenus afin de respecter la méthodologie TDD et de prévenir les régressions :
 
@@ -93,9 +64,27 @@ Les tests automatisés sont retenus afin de respecter la méthodologie TDD et de
 - Les tests sont exécutés avant les phases d'intégration et de déploiement.
 - Ils permettent de vérifier le fonctionnement des fonctionnalités après chaque modification.
 
-### Assistance par l'Intelligence Artificielle
+## 6. Applications Mobiles (NativePHP ou Kotlin pour Android)
 
-#### GitHub Copilot
+Une application mobile pourra compléter le site web si le projet en a besoin.
+**NativePHP** et **Kotlin pour Android** sont deux options, selon la cible et
+le niveau d'intégration mobile souhaité.
+
+- **NativePHP** permet de créer une application mobile avec l'écosystème PHP
+  et Laravel. La réutilisation des compétences et d'une partie de la logique
+  Laravel peut accélérer le développement.
+- **Kotlin** est le choix natif pour une application Android. Il donne un
+  accès direct aux outils et fonctions de la plateforme Android, avec une
+  expérience adaptée à cet environnement.
+- Ces options sont des voies de développement distinctes. Le choix dépendra
+  des besoins mobiles ; elles ne sont pas nécessaires au site web actuel.
+
+## 7. Qualité & Tests Automatisés (TDD)
+
+Le projet applique une démarche **TDD (Test-Driven Development)** afin de
+sécuriser chaque incrément de sprint.
+
+### GitHub Copilot
 
 GitHub Copilot est retenu comme outil d'assistance au développement :
 
@@ -105,7 +94,7 @@ GitHub Copilot est retenu comme outil d'assistance au développement :
 - Il réduit la rédaction répétitive de code.
 - Les propositions générées doivent être vérifiées, testées et validées par le développeur.
 
-#### Antigravity
+### Antigravity
 
 Antigravity est retenu comme outil d'assistance pour les tâches de développement impliquant plusieurs fichiers :
 
