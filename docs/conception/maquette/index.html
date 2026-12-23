@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog des Lauréats</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<style>[x-cloak]{display:none!important}</style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900" x-data="blog()" @keydown.escape.window="open=null;menu=false">
+
+<!-- Header -->
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+    <a href="#" class="flex items-center gap-2 text-lg font-bold">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white">L</span> Blog des Lauréats
+    </a>
+    <nav class="ml-6 hidden gap-6 md:flex" aria-label="Navigation principale">
+      <a href="#articles" class="text-sm font-medium text-slate-600 hover:text-indigo-600">Articles</a>
+      <a href="#chiffres" class="text-sm font-medium text-slate-600 hover:text-indigo-600">Chiffres clés</a>
+      <a href="#a-propos" class="text-sm font-medium text-slate-600 hover:text-indigo-600">À propos</a>
+    </nav>
+    <div class="relative ml-auto hidden w-64 md:block">
+      <svg class="absolute left-3 top-2.5 h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+      <input type="search" x-model="q" placeholder="Rechercher un article" aria-label="Rechercher un article" class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-10 pr-3 text-sm placeholder-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/30">
+    </div>
+    <a href="#" class="hidden rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 md:block">Espace Lauréat</a>
+    <button class="ml-auto rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden" @click="menu=true" aria-label="Ouvrir le menu">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Menu tiroir mobile -->
+<div x-cloak x-show="menu" class="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="absolute inset-0 bg-slate-900/60" @click="menu=false"></div>
+  <div class="absolute right-0 top-0 flex h-full w-72 flex-col gap-5 bg-white p-6 shadow-xl">
+    <button class="self-end rounded-lg p-1 text-slate-600 hover:bg-slate-100" @click="menu=false" aria-label="Fermer le menu">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <input type="search" x-model="q" placeholder="Rechercher un article" aria-label="Rechercher un article" class="w-full rounded-lg border border-slate-300 py-2 px-3 text-sm focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/30">
+    <a href="#articles" @click="menu=false" class="font-medium text-slate-700">Articles</a>
+    <a href="#chiffres" @click="menu=false" class="font-medium text-slate-700">Chiffres clés</a>
+    <a href="#a-propos" @click="menu=false" class="font-medium text-slate-700">À propos</a>
+    <a href="#" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-700">Espace Lauréat</a>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="border-b border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+    <h1 class="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">Ce que les lauréats auraient aimé savoir le premier jour</h1>
+    <p class="mt-4 max-w-xl text-base text-slate-600">Conseils de carrière, tutoriels Laravel et retours d'expérience écrits par celles et ceux qui ont déjà fait le chemin.</p>
+    <a href="#articles" class="mt-8 inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Explorer les articles</a>
+    <dl id="chiffres" class="mt-12 grid max-w-xl grid-cols-3 gap-6">
+      <div><dd class="text-3xl font-bold text-indigo-600">120</dd><dt class="text-sm text-slate-500">lauréats</dt></div>
+      <div><dd class="text-3xl font-bold text-indigo-600">48</dd><dt class="text-sm text-slate-500">articles</dt></div>
+      <div><dd class="text-3xl font-bold text-indigo-600">85 %</dd><dt class="text-sm text-slate-500">insérés en 6 mois</dt></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Articles -->
+<main id="articles" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-12">
+  <h2 class="text-2xl font-bold">Les articles</h2>
+  <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+    <template x-for="c in ['Tous', ...Object.keys(cats)]" :key="c">
+      <button @click="cat=c" :aria-pressed="cat===c"
+        :class="cat===c ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'"
+        class="rounded-full border px-4 py-1.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" x-text="c"></button>
+    </template>
+  </div>
+
+  <p class="mt-4 text-sm text-slate-500" aria-live="polite"><span x-text="filtered.length"></span> article(s)</p>
+
+  <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <template x-for="a in filtered" :key="a.id">
+      <button @click="open=a" class="flex flex-col rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-indigo-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+        <span class="w-fit rounded-full px-2.5 py-0.5 text-xs font-medium" :class="cats[a.cat]" x-text="a.cat"></span>
+        <span class="mt-3 text-lg font-semibold" x-text="a.title"></span>
+        <span class="mt-2 text-base text-slate-600" x-text="a.excerpt"></span>
+        <span class="mt-4 text-sm text-slate-500" x-text="a.author + ' · ' + a.time + ' min de lecture'"></span>
+      </button>
+    </template>
+  </div>
+
+  <div x-cloak x-show="filtered.length===0" class="mt-4 rounded-xl border border-dashed border-slate-300 p-10 text-center text-slate-600">
+    <p class="font-semibold text-slate-900">Aucun article ne correspond à votre recherche.</p>
+    <p class="mt-1 text-sm">Essayez un autre mot-clé ou une autre catégorie.</p>
+    <button @click="q='';cat='Tous'" class="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Réinitialiser les filtres</button>
+  </div>
+</main>
+
+<!-- Modale lecture rapide -->
+<div x-cloak x-show="open" class="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-label="Lecture rapide">
+  <div class="absolute inset-0 bg-slate-900/60" @click="open=null"></div>
+  <article class="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl" x-show="open" x-transition.opacity>
+    <template x-if="open">
+      <div>
+        <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="cats[open.cat]" x-text="open.cat"></span>
+        <h3 class="mt-3 text-2xl font-bold" x-text="open.title"></h3>
+        <p class="mt-1 text-sm text-slate-500" x-text="open.author + ' · ' + open.time + ' min de lecture'"></p>
+        <p class="mt-4 text-base text-slate-600" x-text="open.body"></p>
+        <div class="mt-6 flex gap-3">
+          <a href="#" class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Lire l'article complet</a>
+          <button @click="open=null" class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Fermer</button>
+        </div>
+      </div>
+    </template>
+  </article>
+</div>
+
+<!-- Footer -->
+<footer id="a-propos" class="bg-slate-900 text-slate-300">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
+    <div><p class="font-semibold text-white">Blog des Lauréats</p><p class="mt-2 text-sm">Un espace où les anciens apprenants partagent leur parcours avec les nouveaux.</p></div>
+    <div><p class="font-semibold text-white">Liens utiles</p><ul class="mt-2 space-y-1 text-sm"><li><a href="#articles" class="hover:text-white">Articles</a></li><li><a href="#" class="hover:text-white">Espace Lauréat</a></li><li><a href="#" class="hover:text-white">Contact</a></li></ul></div>
+    <div><p class="font-semibold text-white">Le projet</p><p class="mt-2 text-sm">Projet pédagogique, maquette Sprint 0. Conçu avec Tailwind CSS et Alpine.js.</p></div>
+  </div>
+  <p class="border-t border-slate-800 py-4 text-center text-xs text-slate-400">© 2026 Blog des Lauréats</p>
+</footer>
+
+<script>
+function blog(){
+  return {
+    q:'', cat:'Tous', open:null, menu:false,
+    cats:{
+      'Conseils Carrière':'bg-amber-100 text-amber-700',
+      'Tutoriels Laravel':'bg-rose-100 text-rose-700',
+      'Insertion Professionnelle':'bg-emerald-100 text-emerald-700',
+      'Architecture & Bonnes Pratiques':'bg-sky-100 text-sky-700'
+    },
+    articles:[
+      {id:1,cat:'Conseils Carrière',title:'Préparer son premier entretien technique',excerpt:'Les questions qui reviennent et comment y répondre sans réciter.',author:'Sara B.',time:6,body:'Entraînez-vous à expliquer un de vos projets en deux minutes. Les recruteurs cherchent surtout à comprendre comment vous réfléchissez face à un problème.'},
+      {id:2,cat:'Tutoriels Laravel',title:'Relations Eloquent : hasMany et belongsTo',excerpt:'Relier deux tables sans écrire une seule jointure.',author:'Youssef A.',time:8,body:'Un utilisateur a plusieurs articles (hasMany), un article appartient à un utilisateur (belongsTo). Déclarez ces relations dans vos modèles puis lisez-les comme des propriétés.'},
+      {id:3,cat:'Insertion Professionnelle',title:'Décrocher un stage dans une agence à Rabat',excerpt:'Portfolio, candidature spontanée et relances.',author:'Imane K.',time:5,body:'Envoyez un message court avec un lien vers un projet en ligne. Relancez une fois après une semaine, poliment.'},
+      {id:4,cat:'Architecture & Bonnes Pratiques',title:'Pourquoi séparer contrôleurs et services',excerpt:'Garder des contrôleurs lisibles et un code testable.',author:'Omar R.',time:7,body:'Le contrôleur reçoit la requête et renvoie la réponse. La logique métier vit dans une classe de service que l\'on peut tester seule.'},
+      {id:5,cat:'Tutoriels Laravel',title:'Éviter le problème N+1 avec with()',excerpt:'Charger les relations en une seule requête.',author:'Salma E.',time:6,body:'Sans eager loading, chaque ligne déclenche une requête supplémentaire. Ajoutez with(\'auteur\') pour charger les données en une fois.'},
+      {id:6,cat:'Conseils Carrière',title:'Rédiger un CV de développeur en une page',excerpt:'Ce que les recruteurs lisent vraiment.',author:'Hamza L.',time:4,body:'Placez vos projets avant vos études, citez les technologies utilisées et ce que vous avez réalisé, avec un lien cliquable.'},
+      {id:7,cat:'Insertion Professionnelle',title:'Négocier son premier salaire',excerpt:'Se renseigner, chiffrer, argumenter.',author:'Nadia M.',time:5,body:'Comparez les offres du marché, listez vos compétences concrètes et proposez une fourchette plutôt qu\'un chiffre unique.'},
+      {id:8,cat:'Architecture & Bonnes Pratiques',title:'Nommer ses branches et ses commits',excerpt:'Un historique Git que toute l\'équipe comprend.',author:'Anas T.',time:4,body:'Une branche par fonctionnalité, des commits courts à l\'impératif, et une description claire dans la pull request.'}
+    ],
+    get filtered(){
+      const s=this.q.trim().toLowerCase();
+      return this.articles.filter(a=>(this.cat==='Tous'||a.cat===this.cat)&&(!s||(a.title+' '+a.excerpt+' '+a.author).toLowerCase().includes(s)));
+    }
+  }
+}
+</script>
+</body>
+</html>
